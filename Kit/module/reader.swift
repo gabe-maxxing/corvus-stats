@@ -11,6 +11,63 @@
 
 import Cocoa
 
+final class StatsSnapshotExporter {
+    static let shared = StatsSnapshotExporter()
+
+    private static let kinds = [
+        "CPU@LoadReader": "cpu",
+        "GPU@InfoReader": "gpu",
+        "RAM@UsageReader": "ram",
+        "Disk@CapacityReader": "disk",
+        "Network@UsageReader": "network"
+    ]
+
+    private struct Snapshot<Sample: Encodable>: Encodable {
+        let kind: String
+        let sampled_at: TimeInterval
+        let sample: Sample
+    }
+
+    private let queue: DispatchQueue
+    private let directory: () -> String?
+    private let logError: (String) -> Void
+    private let slots = DispatchSemaphore(value: 5)
+
+    init(
+        queue: DispatchQueue = DispatchQueue(label: "eu.exelban.statsSnapshotExporter", qos: .background),
+        directory: @escaping () -> String? = {
+            ProcessInfo.processInfo.environment["CORVUS_STATS_DIRECTORY"]
+        },
+        logError: @escaping (String) -> Void = { error($0) }
+    ) {
+        self.queue = queue
+        self.directory = directory
+        self.logError = logError
+    }
+
+    func submit<Sample: Encodable>(key: String, sample: Sample) {
+        guard let kind = Self.kinds[key], let path = self.directory(), path.hasPrefix("/") else { return }
+        // Bound queued work so a slow destination cannot build up a backlog.
+        guard self.slots.wait(timeout: .now()) == .success else { return }
+        let snapshot = Snapshot(kind: kind, sampled_at: Date().timeIntervalSince1970, sample: sample)
+        // Some readers reuse mutable sample objects, so capture the JSON before returning.
+        let encoded = Result { try JSONEncoder().encode(snapshot) }
+
+        self.queue.async {
+            defer { self.slots.signal() }
+            guard self.directory() == path else { return }
+            let destination = URL(fileURLWithPath: path, isDirectory: true)
+                .appendingPathComponent("\(kind).json")
+            do {
+                let data = try encoded.get()
+                try data.write(to: destination, options: .atomic)
+            } catch {
+                self.logError("Stats snapshot export failed for \(kind): \(error.localizedDescription)")
+            }
+        }
+    }
+}
+
 public protocol Reader_p {
     var popup: Bool { get }
     var preview: Bool { get }
@@ -126,6 +183,7 @@ open class Reader<T: Codable>: NSObject, ReaderInternal_p {
                 DB.shared.insert(key: moduleKey, value: value)
                 self.lastDBWrite = Date()
             }
+            StatsSnapshotExporter.shared.submit(key: moduleKey, sample: value)
         }
     }
     

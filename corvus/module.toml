@@ -1,0 +1,9 @@
+build = ["xcodebuild","-list"]
+config = "settings.toml"
+install = ["git","clone","--","https://github.com/gabe-maxxing/corvus-stats","checkout"]
+name = "corvus-stats"
+source = "https://github.com/gabe-maxxing/corvus-stats"
+start = []
+status = ["git","status","--short"]
+stop = []
+version = "0.3.0"
