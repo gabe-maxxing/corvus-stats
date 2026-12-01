@@ -629,6 +629,7 @@ public func isNewestVersion(currentVersion: String, latestVersion: String) -> Bo
 }
 
 public func showNotification(title: String, subtitle: String? = nil, userInfo: [AnyHashable: Any] = [:], delegate: UNUserNotificationCenterDelegate? = nil) -> String {
+    guard !corvusStatsNotificationsMuted() else { return "" }
     let id = UUID().uuidString
     
     let content = UNMutableNotificationContent()

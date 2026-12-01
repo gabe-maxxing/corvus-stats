@@ -18,7 +18,7 @@ class StatsSnapshotExporterTests: XCTestCase {
 
     override func setUpWithError() throws {
         directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false, attributes: [.posixPermissions: 0o700])
     }
 
     override func tearDownWithError() throws {
@@ -59,7 +59,7 @@ class StatsSnapshotExporterTests: XCTestCase {
         let start = Date().timeIntervalSince1970
         exporter.submit(key: "Battery@UsageReader", sample: 42)
         for key in readers.keys {
-            exporter.submit(key: key, sample: ["value": 42])
+            exporter.submit(key: key, sample: ["value": 42, "totalUsage": 0.42, "ssid": "private name"])
         }
         queue.sync {}
         XCTAssertEqual(
@@ -74,7 +74,10 @@ class StatsSnapshotExporterTests: XCTestCase {
             let time = try XCTUnwrap(snapshot["sampled_at"] as? Double)
             XCTAssertGreaterThanOrEqual(time, start)
             XCTAssertLessThanOrEqual(time, Date().timeIntervalSince1970)
-            XCTAssertEqual(snapshot["sample"] as? [String: Int], ["value": 42])
+            let sample = try XCTUnwrap(snapshot["sample"] as? [String: Any])
+            XCTAssertNil(sample["ssid"])
+            XCTAssertNil(sample["value"])
+            if kind == "cpu" { XCTAssertEqual(sample["totalUsage"] as? Double, 0.42) }
         }
     }
 

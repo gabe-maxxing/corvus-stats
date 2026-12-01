@@ -197,6 +197,17 @@ open class Module {
         self.menuBar.enable()
     }
     
+    public func mountForCorvus() {
+        guard self.available else { return }
+        self.readers.forEach { reader in
+            let name = String(NSStringFromClass(type(of: reader)).split(separator: ".").last ?? "")
+            guard StatsSnapshotExporter.accepts(self.moduleType.stringValue + "@" + name) else { return }
+            reader.initStoreValues(title: self.config.name)
+            reader.unlock()
+            reader.start()
+        }
+    }
+
     // disable module
     public func unmount() {
         self.enabled = false
