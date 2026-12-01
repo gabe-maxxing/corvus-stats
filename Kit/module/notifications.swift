@@ -94,6 +94,7 @@ open class NotificationsWrapper: NSStackView {
     }
     
     private func showNotification(id: String, title: String, subtitle: String? = nil) {
+        guard !corvusStatsNotificationsMuted() else { return }
         let content = UNMutableNotificationContent()
         content.title = title
         if let value = subtitle {

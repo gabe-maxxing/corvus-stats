@@ -70,6 +70,13 @@ class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCenterDele
     }
     
     func applicationDidFinishLaunching(_ aNotification: Notification) {
+        if corvusStatsHeadless() {
+            NSApp.setActivationPolicy(.prohibited)
+            let supported: Set<ModuleType> = [.CPU, .GPU, .RAM, .disk, .network]
+            modules.filter { supported.contains($0.moduleType) }.forEach { $0.mountForCorvus() }
+            self.modulesMounted = true
+            return
+        }
         let startingPoint = self.launchStart ?? Date()
         
         self.suppressStatusBarTilingConstraintUpdates()

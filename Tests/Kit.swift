@@ -10,7 +10,112 @@
 //
 
 import XCTest
-import Kit
+@testable import Kit
+
+class StatsSnapshotExporterTests: XCTestCase {
+    private let queue = DispatchQueue(label: "StatsSnapshotExporterTests")
+    private var directory: URL!
+
+    override func setUpWithError() throws {
+        directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false, attributes: [.posixPermissions: 0o700])
+    }
+
+    override func tearDownWithError() throws {
+        try FileManager.default.removeItem(at: directory)
+    }
+
+    func testInactiveByDefaultAndWithInvalidPaths() throws {
+        let variable = "CORVUS_STATS_DIRECTORY"
+        let previous = ProcessInfo.processInfo.environment[variable]
+        defer {
+            if let previous {
+                setenv(variable, previous, 1)
+            } else {
+                unsetenv(variable)
+            }
+        }
+
+        let exporter = StatsSnapshotExporter(queue: queue, logError: { XCTFail($0) })
+        unsetenv(variable)
+        exporter.submit(key: "CPU@LoadReader", sample: 1)
+        setenv(variable, "", 1)
+        exporter.submit(key: "CPU@LoadReader", sample: 1)
+        setenv(variable, "relative", 1)
+        exporter.submit(key: "CPU@LoadReader", sample: 1)
+        queue.sync {}
+        XCTAssertTrue(try FileManager.default.contentsOfDirectory(atPath: directory.path).isEmpty)
+    }
+
+    func testWritesAllowlistedSnapshots() throws {
+        let exporter = StatsSnapshotExporter(queue: queue, directory: { self.directory.path }, logError: { XCTFail($0) })
+        let readers = [
+            "CPU@LoadReader": "cpu",
+            "GPU@InfoReader": "gpu",
+            "RAM@UsageReader": "ram",
+            "Disk@CapacityReader": "disk",
+            "Network@UsageReader": "network"
+        ]
+        let start = Date().timeIntervalSince1970
+        exporter.submit(key: "Battery@UsageReader", sample: 42)
+        for key in readers.keys {
+            exporter.submit(key: key, sample: ["value": 42, "totalUsage": 0.42, "ssid": "private name"])
+        }
+        queue.sync {}
+        XCTAssertEqual(
+            Set(try FileManager.default.contentsOfDirectory(atPath: directory.path)),
+            Set(readers.values.map { "\($0).json" })
+        )
+        for kind in readers.values {
+            let data = try Data(contentsOf: directory.appendingPathComponent("\(kind).json"))
+            let snapshot = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+            XCTAssertEqual(Set(snapshot.keys), ["kind", "sampled_at", "sample"])
+            XCTAssertEqual(snapshot["kind"] as? String, kind)
+            let time = try XCTUnwrap(snapshot["sampled_at"] as? Double)
+            XCTAssertGreaterThanOrEqual(time, start)
+            XCTAssertLessThanOrEqual(time, Date().timeIntervalSince1970)
+            let sample = try XCTUnwrap(snapshot["sample"] as? [String: Any])
+            XCTAssertNil(sample["ssid"])
+            XCTAssertNil(sample["value"])
+            if kind == "cpu" { XCTAssertEqual(sample["totalUsage"] as? Double, 0.42) }
+        }
+    }
+
+    func testRuntimeDisableSkipsQueuedAndFutureSamples() throws {
+        var path: String? = directory.path
+        let exporter = StatsSnapshotExporter(queue: queue, directory: { path }, logError: { XCTFail($0) })
+        exporter.submit(key: "CPU@LoadReader", sample: 1)
+        queue.sync {}
+
+        let file = directory.appendingPathComponent("cpu.json")
+        let first = try Data(contentsOf: file)
+        queue.suspend()
+        exporter.submit(key: "CPU@LoadReader", sample: 2)
+        path = nil
+        queue.resume()
+        exporter.submit(key: "CPU@LoadReader", sample: 3)
+        queue.sync {}
+        XCTAssertEqual(try Data(contentsOf: file), first)
+    }
+
+    func testWriteFailureIsLoggedAndLaterWritesSucceed() throws {
+        let missing = directory.appendingPathComponent("missing")
+        var path = missing.path
+        var errors: [String] = []
+        let exporter = StatsSnapshotExporter(queue: queue, directory: { path }, logError: { errors.append($0) })
+        exporter.submit(key: "CPU@LoadReader", sample: 1)
+        queue.sync {}
+        XCTAssertEqual(errors.count, 1)
+        XCTAssertTrue(errors.first?.contains("cpu") == true)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: missing.path))
+
+        path = directory.path
+        exporter.submit(key: "CPU@LoadReader", sample: 2)
+        queue.sync {}
+        XCTAssertEqual(errors.count, 1)
+        XCTAssertTrue(FileManager.default.fileExists(atPath: directory.appendingPathComponent("cpu.json").path))
+    }
+}
 
 class KitTests: XCTestCase {
     func testIsNewestVersion_release() throws {

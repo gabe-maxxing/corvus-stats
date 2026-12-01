@@ -11,6 +11,99 @@
 
 import Cocoa
 
+public func corvusStatsHeadless() -> Bool {
+    ProcessInfo.processInfo.environment["CORVUS_STATS_DIRECTORY"]?.hasPrefix("/") == true
+}
+
+public func corvusStatsNotificationsMuted() -> Bool {
+    corvusStatsHeadless() || ProcessInfo.processInfo.environment["NOTIFY"] == "off" ||
+        FileManager.default.fileExists(atPath: FileManager.default.homeDirectoryForCurrentUser
+            .appendingPathComponent(".corvus/notify.off").path)
+}
+
+final class StatsSnapshotExporter {
+    static let shared = StatsSnapshotExporter()
+
+    private static let kinds = [
+        "CPU@LoadReader": "cpu",
+        "GPU@InfoReader": "gpu",
+        "RAM@UsageReader": "ram",
+        "Disk@CapacityReader": "disk",
+        "Network@UsageReader": "network"
+    ]
+
+    static func accepts(_ key: String) -> Bool { kinds[key] != nil }
+
+    private static func projected(_ input: [String: Any], kind: String) -> [String: Any] {
+        func numbers(_ row: [String: Any], _ keys: [String]) -> [String: Any] {
+            row.filter { keys.contains($0.key) && $0.value is NSNumber }
+        }
+        switch kind {
+        case "cpu": return numbers(input, ["totalUsage"])
+        case "ram": return numbers(input, ["total", "free"])
+        case "disk":
+            let disks = input["array"] as? [[String: Any]] ?? []
+            return ["array": disks.filter { $0["root"] as? Bool == true }.map { numbers($0, ["root", "size", "free"]) }]
+        case "gpu":
+            let devices = input["list"] as? [[String: Any]] ?? []
+            return ["list": devices.map { numbers($0, ["state", "utilization"]) }]
+        case "network":
+            return ["bandwidth": numbers(input["bandwidth"] as? [String: Any] ?? [:], ["download", "upload"])]
+        default: return [:]
+        }
+    }
+
+    private let queue: DispatchQueue
+    private let directory: () -> String?
+    private let logError: (String) -> Void
+    private let slots = DispatchSemaphore(value: 5)
+
+    init(
+        queue: DispatchQueue = DispatchQueue(label: "eu.exelban.statsSnapshotExporter", qos: .background),
+        directory: @escaping () -> String? = {
+            ProcessInfo.processInfo.environment["CORVUS_STATS_DIRECTORY"]
+        },
+        logError: @escaping (String) -> Void = { error($0) }
+    ) {
+        self.queue = queue
+        self.directory = directory
+        self.logError = logError
+    }
+
+    func submit<Sample: Encodable>(key: String, sample: Sample) {
+        guard let kind = Self.kinds[key], let path = self.directory(), path.hasPrefix("/") else { return }
+        // Bound queued work so a slow destination cannot build up a backlog.
+        guard self.slots.wait(timeout: .now()) == .success else { return }
+        let sampledAt = Date().timeIntervalSince1970
+        // Some readers reuse mutable sample objects, so capture the JSON before returning.
+        let encoded = Result { try JSONEncoder().encode(sample) }
+
+        self.queue.async {
+            defer { self.slots.signal() }
+            guard self.directory() == path else { return }
+            let destination = URL(fileURLWithPath: path, isDirectory: true)
+                .appendingPathComponent("\(kind).json")
+            do {
+                let folder = destination.deletingLastPathComponent()
+                let attributes = try FileManager.default.attributesOfItem(atPath: folder.path)
+                guard attributes[.type] as? FileAttributeType == .typeDirectory,
+                      (attributes[.ownerAccountID] as? NSNumber)?.uint32Value == getuid(),
+                      let mode = (attributes[.posixPermissions] as? NSNumber)?.intValue,
+                      mode & 0o077 == 0 else {
+                    throw CocoaError(.fileWriteNoPermission)
+                }
+                let object = try JSONSerialization.jsonObject(with: encoded.get(), options: [.fragmentsAllowed])
+                let payload = Self.projected(object as? [String: Any] ?? [:], kind: kind)
+                let data = try JSONSerialization.data(withJSONObject: ["kind": kind, "sampled_at": sampledAt, "sample": payload])
+                try data.write(to: destination, options: .atomic)
+                try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: destination.path)
+            } catch {
+                self.logError("Stats snapshot export failed for \(kind): \(error.localizedDescription)")
+            }
+        }
+    }
+}
+
 public protocol Reader_p {
     var popup: Bool { get }
     var preview: Bool { get }
@@ -126,6 +219,7 @@ open class Reader<T: Codable>: NSObject, ReaderInternal_p {
                 DB.shared.insert(key: moduleKey, value: value)
                 self.lastDBWrite = Date()
             }
+            StatsSnapshotExporter.shared.submit(key: moduleKey, sample: value)
         }
     }
     

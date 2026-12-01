@@ -1,0 +1,307 @@
+.github/FUNDING.yml
+.github/ISSUE_TEMPLATE/bug_report.yml
+.github/ISSUE_TEMPLATE/config.yml
+.github/ISSUE_TEMPLATE/feature_request.yml
+.github/workflows/build.yaml
+.github/workflows/i18n.yaml
+.github/workflows/issue-template.yaml
+.github/workflows/linter.yaml
+.github/workflows/release.yaml
+.github/workflows/smc-tests.yaml
+.gitignore
+.swiftlint.yml
+Kit/Supporting Files/Info.plist
+Kit/Supporting Files/Kit.h
+Kit/Widgets/BarChart.swift
+Kit/Widgets/Battery.swift
+Kit/Widgets/Dot.swift
+Kit/Widgets/Icon.swift
+Kit/Widgets/Label.swift
+Kit/Widgets/LineChart.swift
+Kit/Widgets/Memory.swift
+Kit/Widgets/Mini.swift
+Kit/Widgets/NetworkChart.swift
+Kit/Widgets/PieChart.swift
+Kit/Widgets/Speed.swift
+Kit/Widgets/Stack.swift
+Kit/Widgets/Tachometer.swift
+Kit/Widgets/Text.swift
+Kit/constants.swift
+Kit/extensions.swift
+Kit/helpers.swift
+Kit/lldb/LICENSE.txt
+Kit/lldb/Snappy-LICENSE.txt
+Kit/lldb/include/c.h
+Kit/lldb/include/cache.h
+Kit/lldb/include/comparator.h
+Kit/lldb/include/db.h
+Kit/lldb/include/dumpfile.h
+Kit/lldb/include/env.h
+Kit/lldb/include/export.h
+Kit/lldb/include/filter_policy.h
+Kit/lldb/include/iterator.h
+Kit/lldb/include/options.h
+Kit/lldb/include/slice.h
+Kit/lldb/include/status.h
+Kit/lldb/include/table.h
+Kit/lldb/include/table_builder.h
+Kit/lldb/include/write_batch.h
+Kit/lldb/libleveldb.a
+Kit/lldb/lldb.h
+Kit/lldb/lldb.m
+Kit/module/module.swift
+Kit/module/notifications.swift
+Kit/module/popup.swift
+Kit/module/portal.swift
+Kit/module/reader.swift
+Kit/module/widget.swift
+Kit/module/window.swift
+Kit/plugins/Charts.swift
+Kit/plugins/DB.swift
+Kit/plugins/Logger.swift
+Kit/plugins/Reachability.swift
+Kit/plugins/Repeater.swift
+Kit/plugins/Store.swift
+Kit/plugins/SystemKit.swift
+Kit/plugins/SystemStats.swift
+Kit/plugins/Updater.swift
+Kit/process.swift
+Kit/scripts/SMJobBlessUtil.py
+Kit/scripts/build-leveldb.py
+Kit/scripts/changelog.py
+Kit/scripts/generate-menu-bar-icon.sh
+Kit/scripts/i18n.py
+Kit/scripts/install.sh
+Kit/scripts/run-smc-tests.py
+Kit/scripts/uninstall.sh
+Kit/scripts/updater.sh
+Kit/types.swift
+LICENSE
+LaunchAtLogin/Info.plist
+LaunchAtLogin/LaunchAtLogin.entitlements
+LaunchAtLogin/main.swift
+Makefile
+Modules/Battery/Info.plist
+Modules/Battery/config.plist
+Modules/Battery/main.swift
+Modules/Battery/notifications.swift
+Modules/Battery/popup.swift
+Modules/Battery/portal.swift
+Modules/Battery/readers.swift
+Modules/Battery/settings.swift
+Modules/Bluetooth/Info.plist
+Modules/Bluetooth/config.plist
+Modules/Bluetooth/main.swift
+Modules/Bluetooth/notifications.swift
+Modules/Bluetooth/popup.swift
+Modules/Bluetooth/readers.swift
+Modules/Bluetooth/settings.swift
+Modules/CPU/Info.plist
+Modules/CPU/bridge.h
+Modules/CPU/config.plist
+Modules/CPU/main.swift
+Modules/CPU/notifications.swift
+Modules/CPU/popup.swift
+Modules/CPU/portal.swift
+Modules/CPU/preview.swift
+Modules/CPU/readers.swift
+Modules/CPU/settings.swift
+Modules/CPU/widget.swift
+Modules/Clock/config.plist
+Modules/Clock/main.swift
+Modules/Clock/popup.swift
+Modules/Clock/portal.swift
+Modules/Clock/reader.swift
+Modules/Clock/settings.swift
+Modules/Disk/Info.plist
+Modules/Disk/config.plist
+Modules/Disk/header.h
+Modules/Disk/main.swift
+Modules/Disk/notifications.swift
+Modules/Disk/popup.swift
+Modules/Disk/portal.swift
+Modules/Disk/preview.swift
+Modules/Disk/readers.swift
+Modules/Disk/settings.swift
+Modules/Disk/widget.swift
+Modules/GPU/Info.plist
+Modules/GPU/bridge.h
+Modules/GPU/config.plist
+Modules/GPU/main.swift
+Modules/GPU/notifications.swift
+Modules/GPU/popup.swift
+Modules/GPU/portal.swift
+Modules/GPU/preview.swift
+Modules/GPU/reader.swift
+Modules/GPU/settings.swift
+Modules/GPU/widget.swift
+Modules/Net/Info.plist
+Modules/Net/config.plist
+Modules/Net/main.swift
+Modules/Net/notifications.swift
+Modules/Net/popup.swift
+Modules/Net/portal.swift
+Modules/Net/preview.swift
+Modules/Net/readers.swift
+Modules/Net/settings.swift
+Modules/Net/widget.swift
+Modules/RAM/Info.plist
+Modules/RAM/config.plist
+Modules/RAM/main.swift
+Modules/RAM/notifications.swift
+Modules/RAM/popup.swift
+Modules/RAM/portal.swift
+Modules/RAM/preview.swift
+Modules/RAM/readers.swift
+Modules/RAM/settings.swift
+Modules/RAM/widget.swift
+Modules/Remote/config.plist
+Modules/Remote/main.swift
+Modules/Remote/popup.swift
+Modules/Remote/reader.swift
+Modules/Remote/settings.swift
+Modules/Sensors/Info.plist
+Modules/Sensors/bridge.h
+Modules/Sensors/config.plist
+Modules/Sensors/main.swift
+Modules/Sensors/notifications.swift
+Modules/Sensors/popup.swift
+Modules/Sensors/portal.swift
+Modules/Sensors/reader.m
+Modules/Sensors/readers.swift
+Modules/Sensors/settings.swift
+Modules/Sensors/values.swift
+README.md
+SMC/Helper/Info.plist
+SMC/Helper/Launchd.plist
+SMC/Helper/eu.exelban.Stats.SMC.Helper.plist
+SMC/Helper/main.swift
+SMC/Helper/protocol.swift
+SMC/Makefile
+SMC/main.swift
+SMC/smc.swift
+Stats.xcodeproj/project.pbxproj
+Stats.xcodeproj/project.xcworkspace/contents.xcworkspacedata
+Stats.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist
+Stats.xcodeproj/xcshareddata/xcschemes/SMC.xcscheme
+Stats.xcodeproj/xcshareddata/xcschemes/Stats.xcscheme
+Stats.xcodeproj/xcshareddata/xcschemes/WidgetsExtension.xcscheme
+Stats/AppDelegate.swift
+Stats/Supporting Files/Assets.xcassets/Contents.json
+Stats/Supporting Files/Assets.xcassets/devices/Contents.json
+Stats/Supporting Files/Assets.xcassets/devices/imac.imageset/Contents.json
+Stats/Supporting Files/Assets.xcassets/devices/imac.imageset/imac.png
+Stats/Supporting Files/Assets.xcassets/devices/imacPro.imageset/Contents.json
+Stats/Supporting Files/Assets.xcassets/devices/imacPro.imageset/imacPro.png
+Stats/Supporting Files/Assets.xcassets/devices/macMini.imageset/Contents.json
+Stats/Supporting Files/Assets.xcassets/devices/macMini.imageset/macMini.png
+Stats/Supporting Files/Assets.xcassets/devices/macMini2020.imageset/Contents.json
+Stats/Supporting Files/Assets.xcassets/devices/macMini2020.imageset/macMini2020.png
+Stats/Supporting Files/Assets.xcassets/devices/macMini2024.imageset/Contents.json
+Stats/Supporting Files/Assets.xcassets/devices/macMini2024.imageset/macMini2024.png
+Stats/Supporting Files/Assets.xcassets/devices/macPro.imageset/Contents.json
+Stats/Supporting Files/Assets.xcassets/devices/macPro.imageset/macPro.png
+Stats/Supporting Files/Assets.xcassets/devices/macPro2019.imageset/Contents.json
+Stats/Supporting Files/Assets.xcassets/devices/macPro2019.imageset/mac pro 2019.png
+Stats/Supporting Files/Assets.xcassets/devices/macStudio.imageset/Contents.json
+Stats/Supporting Files/Assets.xcassets/devices/macStudio.imageset/macStudio.png
+Stats/Supporting Files/Assets.xcassets/devices/macbookAir.imageset/Contents.json
+Stats/Supporting Files/Assets.xcassets/devices/macbookAir.imageset/macbookAir.png
+Stats/Supporting Files/Assets.xcassets/devices/macbookAir4thGen.imageset/Contents.json
+Stats/Supporting Files/Assets.xcassets/devices/macbookAir4thGen.imageset/macbookAir.png
+Stats/Supporting Files/Assets.xcassets/devices/macbookNeo.imageset/Contents.json
+Stats/Supporting Files/Assets.xcassets/devices/macbookNeo.imageset/macbookNeo.png
+Stats/Supporting Files/Assets.xcassets/devices/macbookPro.imageset/Contents.json
+Stats/Supporting Files/Assets.xcassets/devices/macbookPro.imageset/macbookPro.png
+Stats/Supporting Files/Assets.xcassets/devices/macbookPro5thGen.imageset/Contents.json
+Stats/Supporting Files/Assets.xcassets/devices/macbookPro5thGen.imageset/macbookPro.png
+Stats/Supporting Files/Assets.xcassets/support/Contents.json
+Stats/Supporting Files/Assets.xcassets/support/github.imageset/Contents.json
+Stats/Supporting Files/Assets.xcassets/support/github.imageset/github.png
+Stats/Supporting Files/Assets.xcassets/support/ko-fi.imageset/Contents.json
+Stats/Supporting Files/Assets.xcassets/support/ko-fi.imageset/ko-fi.png
+Stats/Supporting Files/Assets.xcassets/support/patreon.imageset/Contents.json
+Stats/Supporting Files/Assets.xcassets/support/patreon.imageset/patreon.png
+Stats/Supporting Files/Assets.xcassets/support/paypal.imageset/Contents.json
+Stats/Supporting Files/Assets.xcassets/support/paypal.imageset/paypal.png
+Stats/Supporting Files/Info.plist
+Stats/Supporting Files/Stats.entitlements
+Stats/Supporting Files/Stats.icon/Assets/grid.svg
+Stats/Supporting Files/Stats.icon/Assets/wave-blue.svg
+Stats/Supporting Files/Stats.icon/Assets/wave-red.svg
+Stats/Supporting Files/Stats.icon/icon.json
+Stats/Supporting Files/Stats/en.xcloc/Localized Contents/en.xliff
+Stats/Supporting Files/Stats/en.xcloc/Source Contents/LaunchAtLogin/en.lproj/InfoPlist.strings
+Stats/Supporting Files/Stats/en.xcloc/Source Contents/ModuleKit/Supporting Files/en.lproj/InfoPlist.strings
+Stats/Supporting Files/Stats/en.xcloc/Source Contents/Modules/Battery/en.lproj/InfoPlist.strings
+Stats/Supporting Files/Stats/en.xcloc/Source Contents/Modules/CPU/en.lproj/InfoPlist.strings
+Stats/Supporting Files/Stats/en.xcloc/Source Contents/Modules/Disk/en.lproj/InfoPlist.strings
+Stats/Supporting Files/Stats/en.xcloc/Source Contents/Modules/GPU/en.lproj/InfoPlist.strings
+Stats/Supporting Files/Stats/en.xcloc/Source Contents/Modules/Memory/en.lproj/InfoPlist.strings
+Stats/Supporting Files/Stats/en.xcloc/Source Contents/Modules/Net/en.lproj/InfoPlist.strings
+Stats/Supporting Files/Stats/en.xcloc/Source Contents/Modules/Sensors/en.lproj/InfoPlist.strings
+Stats/Supporting Files/Stats/en.xcloc/Source Contents/Stats/Supporting Files/en.lproj/InfoPlist.strings
+Stats/Supporting Files/Stats/en.xcloc/Source Contents/Stats/Supporting Files/en.lproj/Localizable.strings
+Stats/Supporting Files/Stats/en.xcloc/Source Contents/StatsKit/en.lproj/InfoPlist.strings
+Stats/Supporting Files/Stats/en.xcloc/contents.json
+Stats/Supporting Files/ar.lproj/Localizable.strings
+Stats/Supporting Files/background.png
+Stats/Supporting Files/bg.lproj/Localizable.strings
+Stats/Supporting Files/bn.lproj/Localizable.strings
+Stats/Supporting Files/ca.lproj/Localizable.strings
+Stats/Supporting Files/cs.lproj/Localizable.strings
+Stats/Supporting Files/da.lproj/Localizable.strings
+Stats/Supporting Files/de.lproj/Localizable.strings
+Stats/Supporting Files/el.lproj/Localizable.strings
+Stats/Supporting Files/en-AU.lproj/Localizable.strings
+Stats/Supporting Files/en-GB.lproj/Localizable.strings
+Stats/Supporting Files/en.lproj/Localizable.strings
+Stats/Supporting Files/es.lproj/Localizable.strings
+Stats/Supporting Files/et.lproj/Localizable.strings
+Stats/Supporting Files/fa.lproj/Localizable.strings
+Stats/Supporting Files/fi.lproj/Localizable.strings
+Stats/Supporting Files/fr.lproj/Localizable.strings
+Stats/Supporting Files/he.lproj/Localizable.strings
+Stats/Supporting Files/hi.lproj/Localizable.strings
+Stats/Supporting Files/hr.lproj/Localizable.strings
+Stats/Supporting Files/hu.lproj/Localizable.strings
+Stats/Supporting Files/id.lproj/Localizable.strings
+Stats/Supporting Files/it.lproj/Localizable.strings
+Stats/Supporting Files/ja.lproj/Localizable.strings
+Stats/Supporting Files/ko.lproj/Localizable.strings
+Stats/Supporting Files/nb.lproj/Localizable.strings
+Stats/Supporting Files/nl.lproj/Localizable.strings
+Stats/Supporting Files/pl.lproj/Localizable.strings
+Stats/Supporting Files/pt-BR.lproj/Localizable.strings
+Stats/Supporting Files/pt-PT.lproj/Localizable.strings
+Stats/Supporting Files/ro.lproj/Localizable.strings
+Stats/Supporting Files/ru.lproj/Localizable.strings
+Stats/Supporting Files/sk.lproj/Localizable.strings
+Stats/Supporting Files/sl.lproj/Localizable.strings
+Stats/Supporting Files/sv.lproj/Localizable.strings
+Stats/Supporting Files/ta.lproj/Localizable.strings
+Stats/Supporting Files/th.lproj/Localizable.strings
+Stats/Supporting Files/tr.lproj/Localizable.strings
+Stats/Supporting Files/uk.lproj/Localizable.strings
+Stats/Supporting Files/vi.lproj/Localizable.strings
+Stats/Supporting Files/zh-Hans.lproj/Localizable.strings
+Stats/Supporting Files/zh-Hant.lproj/Localizable.strings
+Stats/Views/AppSettings.swift
+Stats/Views/CombinedView.swift
+Stats/Views/Dashboard.swift
+Stats/Views/Settings.swift
+Stats/Views/Setup.swift
+Stats/Views/Support.swift
+Stats/Views/Update.swift
+Stats/helpers.swift
+Tests/Bluetooth.swift
+Tests/Disk.swift
+Tests/Info.plist
+Tests/Kit.swift
+Tests/RAM.swift
+Tests/SMC.swift
+Widgets/Supporting Files/Info.plist
+Widgets/Supporting Files/Widgets.entitlements
+Widgets/UnitedWidget.swift
+Widgets/widgets.swift
+exportOptions.plist
